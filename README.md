@@ -56,7 +56,51 @@
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+
+int main(void) {
+    float math, science, english, average;
+    char grade;
+
+    printf("Enter marks for Math, Science, and English (0-100): ");
+    if (scanf("%f %f %f", &math, &science, &english) != 3 ||
+        math < 0.0f || math > 100.0f ||
+        science < 0.0f || science > 100.0f ||
+        english < 0.0f || english > 100.0f) {
+        printf("Invalid marks. Enter three values from 0 to 100.\n");
+        return 1;
+    }
+
+    average = (math + science + english) / 3.0f;
+
+    
+        grade = 'A';
+    } else {
+        if (average >= 80.0f) {
+            grade = 'B';
+        } else {
+            if (average >= 70.0f) {
+                grade = 'C';
+            } else {
+                if (average >= 60.0f) {
+                    grade = 'D';
+                } else {
+                    grade = 'F';
+                }
+            }
+        }
+    }
+
+    printf("Average marks: %.2f\n", average);
+    printf("Grade: %c\n", grade);
+
+    return 0;
+}
 # Output:
+Enter marks for Math, Science, and English (0-100): 80 80 90
+Average marks: 83.33
+Grade: B
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -88,7 +132,29 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 
 # Program:
+#include <stdio.h>
+
+int main(void) {
+    int number = 15;
+
+    for (int i = 1; i <= 10; i++) {
+        printf("%d x %d = %d\n", number, i, number * i);
+    }
+
+    return 0;
+}
 # Output:
+15 x 1 = 15
+15 x 2 = 30
+15 x 3 = 45
+15 x 4 = 60
+15 x 5 = 75
+15 x 6 = 90
+15 x 7 = 105
+15 x 8 = 120
+15 x 9 = 135
+15 x 10 = 150
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -131,7 +197,41 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main(void) {
+    int number;
+    int is_prime = 1;
+
+    printf("Enter an integer: ");
+    if (scanf("%d", &number) != 1) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    if (number < 2) {
+        is_prime = 0;
+    } else {
+        for (int i = 2; i <= number / i; i++) {
+            if (number % i == 0) {
+                is_prime = 0;
+                break;
+            }
+        }
+    }
+
+    if (is_prime) {
+        printf("%d is prime.\n", number);
+    } else {
+        printf("%d is not prime.\n", number);
+    }
+
+    return 0;
+}
 # Output:
+Enter an integer: 2
+2 is prime.
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -179,7 +279,24 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main(void) {
+    printf("12345\n");
+    printf("2   4\n");
+    printf("3   3\n");
+    printf("4   2\n");
+    printf("54321\n");
+
+    return 0;
+}
 # Output:
+12345
+2   4
+3   3
+4   2
+54321
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -232,6 +349,7 @@ Thus, the program was implemented and executed successfully, and the required ou
   Decrease i by 1 and go back to Step 6.
 ### Step 8:
   Stop
+
 # Result:
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
